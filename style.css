@@ -1,0 +1,16 @@
+:root{--v:#4c1d95;--j:#f5b700;--bg:#f6f4fb;--t:#1d1530}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{position:relative;overflow:hidden;background:var(--v);color:#fff;padding:48px 6% 40px;border-bottom:6px solid var(--j)}
+header h1{position:relative;margin:0;max-width:14ch;font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;animation:up .7s both}
+.waves i{position:absolute;right:40px;top:50%;width:80px;height:80px;margin-top:-40px;border:3px solid var(--j);border-radius:50%;animation:wave 3s infinite ease-out;opacity:0}
+.waves i:nth-child(2){animation-delay:1s}.waves i:nth-child(3){animation-delay:2s}
+main{max-width:800px;margin:auto;padding:24px 6%}
+input,select,textarea,button{font:inherit;padding:11px;border:1px solid #bbb;border-radius:8px;width:100%}
+form{display:grid;gap:10px}button{background:var(--v);color:#fff;border:0;cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}
+.stats{display:flex;gap:32px;flex-wrap:wrap}.stats b{display:block;font-size:2.4rem;color:var(--v)}
+article{background:#fff;border-left:5px solid var(--v);padding:12px 16px;margin:12px 0;animation:up .5s both}
+article button{width:auto;margin:8px 6px 0 0}#msg{font-weight:700;min-height:1.5em}.pop{animation:pop .5s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes wave{0%{transform:scale(.3);opacity:1}100%{transform:scale(4);opacity:0}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

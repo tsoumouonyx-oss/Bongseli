@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bongiseli</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>Une panne dans votre quartier ? Signalez-la.</h1></header>
+<main>
+<div class="stats"><p><b id="total">0</b>reçus</p><p><b id="cours">0</b>transmis</p><p><b id="ok">0</b>résolus</p></div>
+<h2>Signaler un problème</h2>
+<form id="f">
+<select name="type" aria-label="Type"><option>Eau</option><option>Électricité</option><option>Télécoms</option><option>Voirie</option></select>
+<input name="quartier" placeholder="Quartier" maxlength="80" required>
+<textarea name="description" placeholder="Description et point de repère" maxlength="300" required></textarea>
+<input name="telephone" type="tel" placeholder="Téléphone" maxlength="20" required>
+<button>Envoyer le signalement</button></form>
+<p id="msg" role="status"></p>
+<h2>Suivre les signalements</h2>
+<input id="q" placeholder="Quartier ou numéro de dossier"><div id="list"></div>
+</main>
+<script src="common.js"></script>
+<script>
+let rows = [];
+const $ = (id) => document.getElementById(id);
+function count(el, n) {
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min((t - t0) / 900, 1);
+    el.textContent = Math.round(n * k);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function show() {
+  const q = $("q").value.toLowerCase();
+  const found = rows.filter((r) => (r.quartier + " " + r.id).toLowerCase().includes(q));
+  $("list").replaceChildren(...found.slice(0, 20).map(card));
+  if (!found.length) $("list").textContent = "Aucun signalement trouvé.";
+}
+async function load() {
+  try {
+    rows = await call();
+    count($("total"), rows.length);
+    count($("cours"), rows.filter((r) => r.statut === "Transmis").length);
+    count($("ok"), rows.filter((r) => r.statut === "Résolu").length);
+    show();
+  } catch { $("list").textContent = "Chargement impossible. Actualisez la page."; }
+}
+$("q").oninput = show;
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = e.target, btn = form.querySelector("button");
+  btn.disabled = true;
+  try {
+    const r = await call("POST", Object.fromEntries(new FormData(form)));
+    say(`Signalement envoyé. Votre numéro de dossier : ${r.id}`);
+    form.reset(); load();
+  } catch (err) { say(err.message || "Envoi impossible. Réessayez."); }
+  btn.disabled = false;
+};
+load();
+</script></body></html>
