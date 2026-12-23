@@ -50,4 +50,3 @@ export default async (req) => {
 };
 export const config = { path: "/api/signalements" };
 
-export const config = { path: "/api/signalements" };
